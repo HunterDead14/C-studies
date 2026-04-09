@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="TrainigService.Servies/TrainigService.Servies.csproj" Id="a2ed182c-b925-431a-8ee1-643c960ca4f6" />
+  <Project Path="TrainingService.Data/TrainingService.Data.csproj" Id="512f9a85-6770-4c73-879c-bb735789dd6e" />
+  <Project Path="TrainingService.UI/TrainingService.UI.csproj" Id="70c7dd38-2808-475a-88d4-445dc797baac" />
+  <Project Path="TraningService.Repositories/TraningService.Repositories.csproj" Id="367d0649-d87b-4374-9d54-03ada9c62362" />
+</Solution>

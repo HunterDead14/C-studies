@@ -1,0 +1,20 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+	<PropertyGroup>
+		<OutputType>WinExe</OutputType>
+		<TargetFramework>net10.0-windows</TargetFramework>
+		<Nullable>enable</Nullable>
+		<UseWPF>true</UseWPF>
+		<ImplicitUsings>enable</ImplicitUsings>
+	</PropertyGroup>
+
+	<ItemGroup>
+	  <PackageReference Include="ClosedXML" Version="0.105.0" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<ProjectReference Include="..\TrainigService.Servies\TrainigService.Servies.csproj" />
+		<ProjectReference Include="..\TrainingService.Data\TrainingService.Data.csproj" />
+	</ItemGroup>
+
+</Project>

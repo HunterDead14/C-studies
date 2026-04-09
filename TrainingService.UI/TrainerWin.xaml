@@ -1,0 +1,336 @@
+﻿<Window x:Class="TrainingService.UI.Views.TrainerWin"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Тренер - Training Platform"
+        WindowState="Maximized"
+        Background="#F0F0F0">
+
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="200"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+
+        <Border Grid.Column="0" Background="#3F51B5" BorderBrush="#303F9F" BorderThickness="0,0,2,0">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+
+                <Border Grid.Row="0" Background="#303F9F" Padding="15">
+                    <StackPanel>
+                        <TextBlock Text="Training Platform" FontSize="16" FontWeight="Bold" Foreground="White"/>
+                        <TextBlock x:Name="UserNameText" Text="Тренер" FontSize="11" Foreground="White" Margin="0,5,0,0"/>
+                    </StackPanel>
+                </Border>
+
+                <StackPanel Grid.Row="1" Margin="5,15,5,5">
+                    <Button Content="Мої курси" Background="#303F9F" Foreground="White" FontWeight="Bold" BorderThickness="0" Padding="15,10" Margin="5" HorizontalContentAlignment="Left" Cursor="Hand"/>
+
+                    <Button x:Name="BtnSwitchToStudent" Content="🔄 Режим студента" 
+                            Background="#FF9800" Foreground="White" FontWeight="SemiBold" 
+                            BorderThickness="0" Padding="15,10" Margin="5" 
+                            HorizontalContentAlignment="Left" Cursor="Hand" 
+                            Visibility="Collapsed" Click="BtnSwitchToStudent_Click"/>
+                </StackPanel>
+
+                <Button Grid.Row="2" x:Name="BtnLogout" Content="Вийти" Background="#E53935" Foreground="White" BorderThickness="0" Padding="15,10" Margin="10" Cursor="Hand" Click="BtnLogout_Click"/>
+            </Grid>
+        </Border>
+
+        <Grid Grid.Column="1">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="60"/>
+                <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
+
+            <Border Grid.Row="0" Background="White" BorderBrush="#E0E0E0" BorderThickness="0,0,0,1" Padding="20,0">
+                <TextBlock Text="Управління курсами" FontSize="20" FontWeight="Bold" VerticalAlignment="Center"/>
+            </Border>
+
+            <Grid Grid.Row="1" Margin="20">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
+
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,0,0,10">
+                    <Button Content="+ Створити новий курс" Background="#4CAF50" Foreground="White" Padding="15,8" Margin="0,0,10,0" BorderThickness="0" Cursor="Hand" Click="BtnCreateCourse_Click"/>
+                    <Button Content="Оновити список" Background="#757575" Foreground="White" Padding="15,8" BorderThickness="0" Cursor="Hand" Click="BtnRefresh_Click"/>
+                </StackPanel>
+
+                <DataGrid Grid.Row="1" x:Name="TrainerCoursesGrid" AutoGenerateColumns="False" CanUserAddRows="False" IsReadOnly="True" Background="White" BorderBrush="#E0E0E0" BorderThickness="1">
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Header="ID" Binding="{Binding CourseId}" Width="50"/>
+                        <DataGridTextColumn Header="Назва курсу" Binding="{Binding CourseName}" Width="*"/>
+                        <DataGridTextColumn Header="Статус" Binding="{Binding Status}" Width="100"/>
+                        <DataGridTemplateColumn Header="Дії" Width="380">
+                            <DataGridTemplateColumn.CellTemplate>
+                                <DataTemplate>
+                                    <StackPanel Orientation="Horizontal">
+                                        <Button Content="Редагувати" Background="#2196F3" Foreground="White" Padding="5" Margin="2" BorderThickness="0" Click="BtnEditCourse_Click" Tag="{Binding CourseId}"/>
+                                        <Button Content="Матеріали" Background="#FF9800" Foreground="White" Padding="5" Margin="2" BorderThickness="0" Click="BtnMaterials_Click" Tag="{Binding CourseId}"/>
+                                        <Button Content="Тести" Background="#9C27B0" Foreground="White" Padding="5" Margin="2" BorderThickness="0" Click="BtnTests_Click" Tag="{Binding CourseId}"/>
+                                        <Button Content="Перевірити" Background="#607D8B" Foreground="White" Padding="5" Margin="2" BorderThickness="0" Click="BtnCheckWorks_Click" Tag="{Binding CourseId}"/>
+                                    </StackPanel>
+                                </DataTemplate>
+                            </DataGridTemplateColumn.CellTemplate>
+                        </DataGridTemplateColumn>
+                    </DataGrid.Columns>
+                </DataGrid>
+            </Grid>
+        </Grid>
+
+        <Grid x:Name="CreateCourseOverlay" Grid.ColumnSpan="2" Background="#CC000000" Visibility="Collapsed">
+            <Border Background="White" Width="450" Padding="25" CornerRadius="5" VerticalAlignment="Center" HorizontalAlignment="Center" BorderBrush="Gray" BorderThickness="1">
+                <StackPanel>
+                    <TextBlock Text="Створення нового курсу" FontSize="18" FontWeight="Bold" Margin="0,0,0,15"/>
+                    <TextBlock Text="Назва курсу:" Foreground="Gray" Margin="0,0,0,5"/>
+                    <TextBox x:Name="TxtNewCourseName" Height="30" Margin="0,0,0,10"/>
+                    <TextBlock Text="Опис:" Foreground="Gray" Margin="0,0,0,5"/>
+                    <TextBox x:Name="TxtNewCourseDesc" Height="80" TextWrapping="Wrap" Margin="0,0,0,10"/>
+                    <TextBlock Text="Тривалість (години):" Foreground="Gray" Margin="0,0,0,5"/>
+                    <TextBox x:Name="TxtNewCourseDuration" Height="30" Text="0" Margin="0,0,0,15"/>
+                    <TextBlock Text="Увага: Після створення курс буде відправлено на модерацію адміністратору." Foreground="#FF9800" FontStyle="Italic" TextWrapping="Wrap" Margin="0,0,0,15"/>
+                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                        <Button Content="Скасувати" Background="#757575" Foreground="White" Padding="15,8" Margin="0,0,10,0" BorderThickness="0" Click="BtnCancelCreate_Click"/>
+                        <Button Content="Створити і відправити" Background="#4CAF50" Foreground="White" Padding="15,8" BorderThickness="0" Click="BtnSubmitNewCourse_Click"/>
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+        </Grid>
+
+        <Grid x:Name="CourseEditOverlay" Grid.ColumnSpan="2" Background="#CC000000" Visibility="Collapsed">
+            <Border Background="White" Width="400" Padding="20" CornerRadius="5" VerticalAlignment="Center" HorizontalAlignment="Center" BorderBrush="Gray" BorderThickness="1">
+                <StackPanel>
+                    <TextBlock Text="Редагування курсу" FontSize="18" FontWeight="Bold" Margin="0,0,0,10"/>
+                    <TextBlock Text="Назва:" Foreground="Gray"/>
+                    <TextBox x:Name="TxtEditCourseName" Height="30" Margin="0,0,0,10"/>
+                    <TextBlock Text="Опис:" Foreground="Gray"/>
+                    <TextBox x:Name="TxtEditCourseDesc" Height="80" TextWrapping="Wrap" Margin="0,0,0,10"/>
+                    <TextBlock Text="Статус:" Foreground="Gray"/>
+                    <ComboBox x:Name="CmbEditStatus" Height="30" Margin="0,0,0,15">
+                        <ComboBoxItem Content="Draft" Tag="Draft"/>
+                        <ComboBoxItem Content="Moderation" Tag="Moderation"/>
+                        <ComboBoxItem Content="Published" Tag="Published"/>
+                    </ComboBox>
+                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                        <Button Content="Зберегти" Background="#4CAF50" Foreground="White" Padding="15,8" Margin="0,0,10,0" BorderThickness="0" Click="BtnSaveCourseEdit_Click"/>
+                        <Button Content="Скасувати" Background="#757575" Foreground="White" Padding="15,8" BorderThickness="0" Click="BtnCloseCourseEdit_Click"/>
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+        </Grid>
+
+        <Grid x:Name="MaterialsOverlay" Grid.ColumnSpan="2" Background="#CC000000" Visibility="Collapsed">
+            <Border Background="White" Width="700" Height="600" Padding="20" CornerRadius="5" VerticalAlignment="Center" HorizontalAlignment="Center" BorderBrush="Gray" BorderThickness="1">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+                    <TextBlock x:Name="MaterialsTitle" Text="Матеріали курсу" FontSize="18" FontWeight="Bold" Margin="0,0,0,10"/>
+                    <Grid Grid.Row="1">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="200"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <Border BorderBrush="#E0E0E0" BorderThickness="0,0,1,0" Margin="0,0,10,0">
+                            <ListBox x:Name="MaterialsList" Margin="0,0,10,0" DisplayMemberPath="MaterialName" SelectionChanged="MaterialsList_SelectionChanged"/>
+                        </Border>
+                        <ScrollViewer Grid.Column="1" VerticalScrollBarVisibility="Auto">
+                            <StackPanel>
+                                <TextBlock Text="Назва матеріалу:" Foreground="Gray" Margin="0,0,0,5"/>
+                                <TextBox x:Name="TxtMaterialName" Height="30" Margin="0,0,0,10"/>
+                                <TextBlock Text="Тип:" Foreground="Gray" Margin="0,0,0,5"/>
+                                <ComboBox x:Name="CmbMaterialType" Height="30" Margin="0,0,0,10" SelectionChanged="CmbMaterialType_SelectionChanged">
+                                    <ComboBoxItem Content="Текст" Tag="Text" IsSelected="True"/>
+                                    <ComboBoxItem Content="Файл" Tag="File"/>
+                                    <ComboBoxItem Content="Відео (YouTube)" Tag="Video"/>
+                                </ComboBox>
+                                <StackPanel x:Name="TextContentPanel" Visibility="Visible">
+                                    <TextBlock Text="Текст лекції:" Foreground="Gray" Margin="0,0,0,5"/>
+                                    <TextBox x:Name="TxtMaterialContent" Height="200" TextWrapping="Wrap" AcceptsReturn="True" VerticalScrollBarVisibility="Auto" Padding="5"/>
+                                </StackPanel>
+                                <StackPanel x:Name="FileContentPanel" Visibility="Collapsed">
+                                    <TextBlock Text="Шлях до файлу:" Foreground="Gray" Margin="0,0,0,5"/>
+                                    <TextBox x:Name="TxtFilePath" Height="30" IsReadOnly="True" Background="#F0F0F0" Padding="5"/>
+                                    <Button Content="Обрати файл..." Margin="0,5,0,0" Padding="10,5" Click="BtnSelectFile_Click"/>
+                                </StackPanel>
+                                <StackPanel x:Name="VideoContentPanel" Visibility="Collapsed">
+                                    <TextBlock Text="Посилання на відео (YouTube):" Foreground="Gray" Margin="0,0,0,5"/>
+                                    <TextBox x:Name="TxtVideoUrl" Height="30" Padding="5" ToolTip="Вставте посилання на відео"/>
+                                </StackPanel>
+                                <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,15,0,0">
+                                    <Button Content="Зберегти / Додати" Background="#4CAF50" Foreground="White" Padding="10,5" Margin="0,0,10,0" BorderThickness="0" Click="BtnSaveMaterial_Click"/>
+                                    <Button Content="Видалити" Background="#F44336" Foreground="White" Padding="10,5" BorderThickness="0" Click="BtnDeleteMaterial_Click"/>
+                                </StackPanel>
+                            </StackPanel>
+                        </ScrollViewer>
+                    </Grid>
+                    <Button Grid.Row="2" Content="Закрити вікно" Background="#757575" Foreground="White" Padding="10,5" BorderThickness="0" HorizontalAlignment="Right" Margin="0,10,0,0" Click="BtnCloseMaterials_Click"/>
+                </Grid>
+            </Border>
+        </Grid>
+
+        <Grid x:Name="TestsOverlay" Grid.ColumnSpan="2" Background="#CC000000" Visibility="Collapsed">
+            <Border Background="White" Width="900" Height="700" Padding="20" CornerRadius="5" VerticalAlignment="Center" HorizontalAlignment="Center" BorderBrush="Gray" BorderThickness="1">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+
+                    <TextBlock Text="Конструктор тестів" FontSize="20" FontWeight="Bold" Margin="0,0,0,15"/>
+
+                    <StackPanel Grid.Row="1" Orientation="Horizontal" Margin="0,0,0,15">
+                        <StackPanel Margin="0,0,15,0">
+                            <TextBlock Text="Назва тесту:" Foreground="Gray"/>
+                            <TextBox x:Name="TxtTestName" Width="250" Height="30"/>
+                        </StackPanel>
+                        <StackPanel Margin="0,0,15,0">
+                            <TextBlock Text="Прохідний бал (%):" Foreground="Gray"/>
+                            <TextBox x:Name="TxtPassScore" Width="100" Height="30" Text="70"/>
+                        </StackPanel>
+                        <StackPanel>
+                            <TextBlock Text="Спроб:" Foreground="Gray"/>
+                            <TextBox x:Name="TxtMaxAttempts" Width="80" Height="30" Text="3"/>
+                        </StackPanel>
+                    </StackPanel>
+
+                    <Grid Grid.Row="2">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="400"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+
+                        <Border Grid.Column="0" BorderBrush="#E0E0E0" BorderThickness="0,0,1,0" Padding="0,0,15,0">
+                            <ScrollViewer VerticalScrollBarVisibility="Auto">
+                                <StackPanel>
+                                    <TextBlock Text="1. Нове питання" FontWeight="Bold" Margin="0,0,0,10" Foreground="#3F51B5"/>
+                                    <TextBlock Text="Текст питання:" Foreground="Gray"/>
+                                    <TextBox x:Name="TxtNewQText" Height="50" TextWrapping="Wrap" Margin="0,0,0,10"/>
+                                    <TextBlock Text="Тип питання:" Foreground="Gray"/>
+                                    <ComboBox x:Name="CmbNewQType" Height="30" Margin="0,0,0,15" SelectionChanged="CmbNewQType_SelectionChanged">
+                                        <ComboBoxItem Content="Одна правильна відповідь" Tag="Single" IsSelected="True"/>
+                                        <ComboBoxItem Content="Кілька правильних (галочки)" Tag="Multi"/>
+                                        <ComboBoxItem Content="Відкрите питання (текст)" Tag="Text"/>
+                                    </ComboBox>
+
+                                    <StackPanel x:Name="DraftAnswersPanel" Visibility="Visible">
+                                        <TextBlock Text="Варіанти відповідей:" FontWeight="Bold" Margin="0,0,0,5"/>
+                                        <Grid Margin="0,0,0,10">
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="*"/>
+                                                <ColumnDefinition Width="Auto"/>
+                                                <ColumnDefinition Width="Auto"/>
+                                            </Grid.ColumnDefinitions>
+                                            <TextBox x:Name="TxtNewAnsText" Grid.Column="0" Height="30" Padding="5" ToolTip="Текст відповіді"/>
+                                            <CheckBox x:Name="ChkNewAnsCorrect" Grid.Column="1" Content="Вірно?" VerticalAlignment="Center" Margin="10,0"/>
+                                            <Button Grid.Column="2" Content="+" Width="30" Height="30" Background="#2196F3" Foreground="White" BorderThickness="0" Click="BtnAddAnswerToDraft_Click"/>
+                                        </Grid>
+
+                                        <ListBox x:Name="LstDraftAnswers" Height="100" BorderBrush="#E0E0E0" BorderThickness="1">
+                                            <ListBox.ItemTemplate>
+                                                <DataTemplate>
+                                                    <StackPanel Orientation="Horizontal">
+                                                        <TextBlock Text="{Binding IsCorrectSymbol}" Foreground="{Binding Color}" FontWeight="Bold" Margin="0,0,5,0"/>
+                                                        <TextBlock Text="{Binding AnswerText}"/>
+                                                    </StackPanel>
+                                                </DataTemplate>
+                                            </ListBox.ItemTemplate>
+                                        </ListBox>
+                                        <Button Content="Очистити варіанти" FontSize="10" HorizontalAlignment="Right" Background="Transparent" BorderThickness="0" Foreground="Red" Click="BtnClearDraftAnswers_Click"/>
+                                    </StackPanel>
+
+                                    <Button Content="⬇ ДОДАТИ ПИТАННЯ В ТЕСТ ⬇" Background="#FF9800" Foreground="White" FontWeight="Bold" Padding="10" Margin="0,20,0,0" BorderThickness="0" Click="BtnAddQuestionToTest_Click"/>
+                                </StackPanel>
+                            </ScrollViewer>
+                        </Border>
+
+                        <Grid Grid.Column="1" Margin="15,0,0,0">
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="*"/>
+                            </Grid.RowDefinitions>
+                            <TextBlock Text="2. Питання в тесті:" FontWeight="Bold" Margin="0,0,0,10" Foreground="#4CAF50"/>
+                            <ListBox Grid.Row="1" x:Name="LstAddedQuestions" AlternationCount="2">
+                                <ListBox.ItemTemplate>
+                                    <DataTemplate>
+                                        <Grid Margin="0,5">
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="*"/>
+                                                <ColumnDefinition Width="Auto"/>
+                                            </Grid.ColumnDefinitions>
+                                            <StackPanel Grid.Column="0">
+                                                <TextBlock Text="{Binding QuestionText}" FontWeight="Bold" TextWrapping="Wrap"/>
+                                                <TextBlock Text="{Binding TypeInfo}" FontSize="11" Foreground="Gray"/>
+                                                <TextBlock Text="{Binding AnswersCountInfo}" FontSize="11" Foreground="Gray"/>
+                                            </StackPanel>
+                                            <Button Grid.Column="1" Content="❌" Background="Transparent" Foreground="Red" BorderThickness="0" Click="BtnRemoveQuestion_Click" Tag="{Binding TempId}"/>
+                                        </Grid>
+                                    </DataTemplate>
+                                </ListBox.ItemTemplate>
+                            </ListBox>
+                        </Grid>
+                    </Grid>
+
+                    <StackPanel Grid.Row="3" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,15,0,0">
+                        <Button Content="💾 ЗБЕРЕГТИ ВЕСЬ ТЕСТ" Background="#4CAF50" Foreground="White" Padding="20,10" Margin="0,0,10,0" BorderThickness="0" Click="BtnSaveTest_Click"/>
+                        <Button Content="Скасувати" Background="#757575" Foreground="White" Padding="20,10" BorderThickness="0" Click="BtnCloseTests_Click"/>
+                    </StackPanel>
+                </Grid>
+            </Border>
+        </Grid>
+
+        <Grid x:Name="CheckWorksOverlay" Grid.ColumnSpan="2" Background="#CC000000" Visibility="Collapsed">
+            <Border Background="White" Width="800" Height="600" Padding="20" CornerRadius="5" VerticalAlignment="Center" HorizontalAlignment="Center" BorderBrush="Gray" BorderThickness="1">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+
+                    <TextBlock Text="Перевірка робіт студентів" FontSize="18" FontWeight="Bold" Margin="0,0,0,10"/>
+
+                    <Grid Grid.Row="1">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="250"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+
+                        <Border Grid.Column="0" BorderBrush="#E0E0E0" BorderThickness="0,0,1,0" Margin="0,0,10,0">
+                            <ListBox x:Name="StudentWorksList" Margin="0,0,10,0" SelectionChanged="StudentWorksList_SelectionChanged">
+                                <ListBox.ItemTemplate>
+                                    <DataTemplate>
+                                        <StackPanel Margin="0,5">
+                                            <TextBlock Text="{Binding StudentName}" FontWeight="Bold"/>
+                                            <TextBlock Text="{Binding TestName}" FontSize="11" Foreground="Gray"/>
+                                            <TextBlock Text="{Binding DateInfo}" FontSize="10" Foreground="Gray"/>
+                                            <TextBlock Text="{Binding ScoreInfo}" FontSize="11" Foreground="#4CAF50"/>
+                                        </StackPanel>
+                                    </DataTemplate>
+                                </ListBox.ItemTemplate>
+                            </ListBox>
+                        </Border>
+
+                        <ScrollViewer Grid.Column="1" VerticalScrollBarVisibility="Auto" Padding="10,0,0,0">
+                            <StackPanel x:Name="GradingAnswersPanel">
+                                <TextBlock Text="Оберіть студента зі списку зліва" Foreground="Gray" HorizontalAlignment="Center" Margin="0,50,0,0"/>
+                            </StackPanel>
+                        </ScrollViewer>
+                    </Grid>
+
+                    <Button Grid.Row="2" Content="Закрити вікно" Background="#757575" Foreground="White" Padding="10,5" BorderThickness="0" HorizontalAlignment="Right" Margin="0,10,0,0" Click="BtnCloseCheckWorks_Click"/>
+                </Grid>
+            </Border>
+        </Grid>
+
+    </Grid>
+</Window>
